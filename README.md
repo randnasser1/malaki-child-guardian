@@ -1,22 +1,24 @@
+<p align="center"><img src="docs/malaki-logo.png" alt="Malaki logo" width="180"></p>
+
 # Malaki: AI Child Guardian
 
 Malaki (Arabic for "my angel") is an Android app and AI backend that helps parents protect children online. It flags conversations that look like grooming, tracks emotional wellbeing from journaling and music, and detects unusual changes in app-usage and listening behaviour. It reports all of this to a parent dashboard that explains *why* each alert was raised.
 
 Graduation project, B.Sc. Artificial Intelligence and Data Science, Princess Sumaya University of Technology (2025–2026).
 
-> Demo video: TODO (YouTube link)
+> **Demo video:** [watch the app walkthrough](https://drive.google.com/file/d/1smc9p2eB_FeDkE2_rVVBAmvLAcjCruMg/view?usp=sharing)
 
 ## Results
 
 | Model | Task | Data | Test result |
 |---|---|---|---|
-| RoBERTa-base (fine-tuned) | Grooming / predator conversation detection | PAN-2012 | **Accuracy 97.45%**, weighted F1 0.975, macro F1 0.95 (n = 1,649; 224 positive) |
+| RoBERTa-base (fine-tuned) | Grooming / predator conversation detection | PAN-2012 | **Accuracy 97.45%**; predator class precision 0.90, recall 0.91, F1 0.91 (n = 1,649; 224 predator) |
 | BERT-base (fine-tuned) | Author profiling (adult vs. minor) | PAN-2013 + PAN-2014 | **Accuracy 91.79%**, F1 0.907 |
 | Random Forest | Music mood from audio features | Spotify / ReccoBeats audio features | **Accuracy 93.07%**, weighted F1 0.932, macro F1 0.90 (n = 14,286) |
 | DistilBERT (fine-tuned) | Multi-label emotion (28 classes) | GoEmotions | Micro F1 0.312, macro F1 0.279 |
 | TBATS + residual / MAD scoring | Anomalies in daily music-mood and app-usage series | Synthetic 30-day series | Qualitative (see notebooks) |
 
-The grooming test set is imbalanced (13.6% positive), so a model that always predicts "safe" would already reach 86.4% accuracy. That's why the table also reports F1 and the full classification report is in [`predator_training.ipynb`](training/external_system/training/predator_training.ipynb). The emotion model is weak in absolute terms: GoEmotions has 28 fine-grained labels, and the app only uses its top emotions as soft signals, never for alerts.
+The grooming test set is imbalanced (13.6% positive), so a model that always predicts "safe" would already reach 86.4% accuracy. That's why the table reports the predator class on its own: the model catches 91% of predatory conversations, and 90% of its alerts are correct and the full classification report is in [`predator_training.ipynb`](training/external_system/training/predator_training.ipynb). The emotion model is weak in absolute terms: GoEmotions has 28 fine-grained labels, and the app only uses its top emotions as soft signals, never for alerts.
 
 ## Architecture
 
@@ -97,4 +99,7 @@ The behavioural time series used for TBATS are synthetic (see `training/internal
 
 ## Team
 
-TODO: team members and supervisor.
+- **Rand Naser Mansour**
+- **Noorallah Zaid Obaid**
+
+Supervised by **Ms. Wasan Maaitah**, Department of Data Science, PSUT. With thanks to Dr. Mohammad Azzeh, Dr. Abdullah Aref and Dr. Tariq for technical guidance.
