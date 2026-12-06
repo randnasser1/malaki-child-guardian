@@ -1,0 +1,42 @@
+# secrets — never commit
+.env
+secrets.properties
+service-account.json
+google-services.json
+*.jks
+*.keystore
+
+# models and data
+backend/models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.zip
+*.csv
+cleaned_data/
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# android / IDE
+.gradle/
+build/
+local.properties
+.idea/
+.vs/
+*.iml
+.kotlin/
+captures/
+*.apk
+*.log
+
+# tools
+.claude/
+.DS_Store
