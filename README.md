@@ -8,6 +8,14 @@ Graduation project, B.Sc. Artificial Intelligence and Data Science, Princess Sum
 
 > **Demo video:** [watch the app walkthrough](https://drive.google.com/file/d/1smc9p2eB_FeDkE2_rVVBAmvLAcjCruMg/view?usp=sharing)
 
+📄 **Full report:** [Malaki-GP2-report.pdf](docs/Malaki-GP2-report.pdf)
+
+## Screenshots
+
+| Parent dashboard | Risk alert with explanation | Behaviour analysis (TBATS) | Child home |
+|---|---|---|---|
+| <img src="docs/parent-dashboard.png" width="190"> | <img src="docs/risk-alert.png" width="190"> | <img src="docs/behaviour-analysis.png" width="190"> | <img src="docs/child-home.png" width="190"> |
+
 ## Results
 
 | Model | Task | Data | Test result |
@@ -20,7 +28,12 @@ Graduation project, B.Sc. Artificial Intelligence and Data Science, Princess Sum
 
 The grooming test set is imbalanced (13.6% positive), so a model that always predicts "safe" would already reach 86.4% accuracy. That's why the table reports the predator class on its own: the model catches 91% of predatory conversations, and 90% of its alerts are correct and the full classification report is in [`predator_training.ipynb`](training/external_system/training/predator_training.ipynb). The emotion model is weak in absolute terms: GoEmotions has 28 fine-grained labels, and the app only uses its top emotions as soft signals, never for alerts.
 
+<p align="center"><img src="docs/confusion-matrix.png" width="380" alt="Grooming detection confusion matrix on the test set"></p>
+
 ## Architecture
+
+<p align="center"><img src="docs/pipeline.png" width="520" alt="Three-stage pipeline: on-device collection, backend inference, parent dashboard"></p>
+
 
 ```mermaid
 flowchart LR
